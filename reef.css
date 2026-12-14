@@ -1,0 +1,79 @@
+body.reefPlaying #cover,body.reefPlaying #game,body.reefPlaying #credit,body.reefPlaying #reefShore,body.reefSelecting #game,body.reefSelecting #cover,body.reefSelecting #reefShore,body.clean #reefShore{display:none!important}
+#cover #reefStart,#reefShore,#reefAtlas{pointer-events:auto;background:#09565df0;color:#ecfffc;border:1px solid #8aeddb80}
+#reefShore{position:fixed;right:var(--edge);top:138px;z-index:4;font-size:13px}
+#reefSelect,#reefDive{position:fixed;inset:0;pointer-events:auto;z-index:18;color:#f7fffb;--glass:#03222ac9;--lime:#afffd4;font-family:"PingFang SC",sans-serif;touch-action:none}
+#reefSelect{display:grid;place-items:center;z-index:22;background:linear-gradient(136deg,#042c36b8,#032f47c8);backdrop-filter:blur(13px);padding:12px}
+#reefSelect>div{width:min(690px,92vw);max-height:95dvh;overflow:auto;touch-action:pan-y;padding:15px}
+#reefSelect h2{font-size:clamp(24px,3vw,39px);margin:3px 0 8px}
+#reefSelect header,#reefDive header,#reefDive footer,#reefButtons,#reefCards{display:flex;align-items:center;justify-content:space-between;gap:9px}
+#reefCards{align-items:stretch;margin:14px 0}
+#reefCards button{display:flex;flex-direction:column;align-items:flex-start;position:relative;isolation:isolate;width:49%;min-height:211px;padding:23px;border-radius:15px;border:1px solid #aeefe155;text-align:left;overflow:hidden;
+ background:radial-gradient(ellipse at 91% 14%,#82cfb070,transparent 32%),linear-gradient(149deg,#0b907e,#00606e 52%,#03364b)}
+#reefCards button:nth-child(2){background:radial-gradient(ellipse at 100% 6%,#bc98635c,transparent 38%),linear-gradient(149deg,#305057,#28363b 58%,#192a32)}
+#reefCards button:after{content:'';position:absolute;right:-76px;bottom:-36px;width:230px;height:167px;transform:rotate(-34deg);border-radius:66% 41%;background:repeating-radial-gradient(ellipse,#b1f8db38 0px,transparent 1px,transparent 9px);z-index:-1}
+#reefCards button:hover{border-color:#94ffd5;filter:brightness(1.14)}
+#reefCards strong{font-size:32px;margin:13px 0 2px}#reefCards b{font-size:17px;color:#ffde89}
+#reefCards p,#reefSelect p{font-size:14px;font-weight:500;margin:12px 0 0;color:#dcf4ef}
+#reefCollection{margin-top:13px;font-size:13px;color:#ffdb8b}
+#reefSelect small,#reefDive small{color:#a7fada;font-weight:600;font-size:11px;letter-spacing:.7px}
+#reefDive{--pad:max(18px,env(safe-area-inset-left));background:radial-gradient(ellipse at center,transparent 56%,#001f3822 84%,#00142a3d);cursor:grab}
+#reefDive header,#reefDive footer{position:absolute;left:var(--pad);right:var(--pad);pointer-events:none}
+#reefDive header{top:var(--pad);align-items:flex-start}
+#reefDive header>div,#reefDive footer{border-radius:12px;padding:10px 15px;background:var(--glass);border:1px solid #b0f3ec2e;backdrop-filter:blur(10px)}
+#reefDive header strong{display:inline-block;font-size:17px}#reefDive header small{display:block}
+#reefDepth{font:700 16px monospace;color:#ffdb88;margin-left:14px}
+#reefDive button,#reefSelect button{pointer-events:auto;border-radius:10px;min-height:37px;padding:8px 14px;font-size:14px;font-weight:650}
+#reefDive button:not(.sun),#reefCancel{color:#efffff;background:var(--glass);border:1px solid #c4fff438}
+#reefDive button:not(.sun):hover{background:#0b574e}
+#reefStops{position:absolute;top:calc(var(--pad) + 76px);left:var(--pad);display:grid;gap:5px;max-width:154px;pointer-events:none}
+#reefStops button{text-align:left;min-height:34px;padding:7px 13px;font-size:14px}
+#reefStops span{font:600 12px monospace;color:var(--lime);margin-right:6px}
+#reefDive #reefStops [aria-pressed=true]{border-color:#c2f6da;background:#04565cce}
+#reefDive footer{left:50%;right:auto;transform:translateX(-50%);bottom:47px;width:min(618px,82vw);justify-content:space-between;gap:8px}
+#reefLog strong{display:block;min-width:220px;font-size:14px;white-space:nowrap;margin-top:2px}
+#reefButtons button{white-space:nowrap}
+#reefControl,#reefCaption{pointer-events:none;position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:12px;color:white;text-shadow:0 1px 4px #031519;white-space:nowrap}
+#reefCaption:not(:empty){bottom:130px;padding:7px 15px;background:#051c27af;border-radius:16px;font-weight:600;font-size:14px}
+#reefAim{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:7px;height:7px;border-radius:50%;background:#fff6;border:1px solid #fff8;pointer-events:none}
+#reefAim.ready{background:#b6f8c76b;box-shadow:0 0 0 6px #fff1}
+#reefFade{position:absolute;inset:0;background:#072e3c;opacity:0;pointer-events:none}
+#reefStick,#reefButtonsV{display:none}
+@media(pointer:coarse),(max-width:740px),(max-height:510px){
+ #reefControl{display:none}
+ #reefDive{--pad:max(10px,env(safe-area-inset-left))}
+ #reefStick{display:grid;place-items:center;position:absolute;bottom:18px;left:var(--pad);width:100px;height:100px;border-radius:50%;background:#03273563;border:1px solid #fff7;pointer-events:auto}
+ #reefStick i{width:40px;height:40px;background:#fff8;border:1px solid #fff9;border-radius:50%;pointer-events:none}
+ #reefButtonsV{display:grid;gap:7px;position:absolute;bottom:20px;right:var(--pad)}
+ #reefDive #reefButtonsV button{padding:12px 15px}
+ #reefDive header>div,#reefDive footer{padding:7px 10px}
+ #reefDive header strong,#reefDepth{font-size:14px}
+ #reefDive button,#reefSelect button{font-size:12px;min-height:32px;padding:6px 11px}
+ #reefStops{top:68px;gap:4px}
+ #reefDive footer{bottom:13px;width:min(520px,calc(100vw - 224px))}
+ #reefLog strong{font-size:12px;white-space:normal;min-width:0}
+ #reefCaption:not(:empty){bottom:93px;font-size:12px}
+ #reefShore{top:110px;font-size:12px;padding:6px 11px}
+ #reefSelect>div{padding:7px}
+ #reefCards button{min-height:0;padding:14px}
+ #reefCards strong{font-size:22px;margin:3px 0}
+ #reefCards p,#reefSelect p,#reefCollection{font-size:12px;margin-top:6px}
+}
+@media(max-width:700px){
+ #reefDive footer{width:94vw;bottom:calc(12px + env(safe-area-inset-bottom));gap:5px}
+ #reefStick,#reefButtonsV{bottom:calc(100px + env(safe-area-inset-bottom))}
+ #reefCaption:not(:empty){bottom:calc(192px + env(safe-area-inset-bottom))}
+ #reefDive header{flex-wrap:wrap;gap:4px}
+ #reefDive header nav{gap:3px}
+ #reefStops{top:110px;gap:4px}
+ #reefCards{display:grid;grid-template-columns:1fr}
+ #reefCards button{width:100%}
+ #reefButtons{gap:4px}
+ #reefSelect #reefCards strong{font-size:28px}
+}
+@media(max-height:374px) and (min-width:701px){
+ #reefStops{grid-template-columns:repeat(2,1fr);max-width:260px}
+ #reefDive #reefStops button{padding:5px 9px;white-space:nowrap}
+ #reefSelect header h2{font-size:21px;margin-bottom:2px}
+ #reefCards{margin:5px 0}
+ #reefSelect #reefCards button{padding:9px 14px}
+}

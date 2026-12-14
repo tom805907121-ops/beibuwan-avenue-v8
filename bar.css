@@ -1,0 +1,136 @@
+/* 探寻 / “夜潮” beer board. Local fonts, explicit touch targets, original tap glyphs. */
+#cover #pubStart{color:#ffe5ac;border-color:#d9b772bf;background:#33291ee8}
+#cover #orderStart,#task #pubOrders{color:#f7dfa6;border-color:#d8ba6a80;background:#47361aab}
+#game #pubOrders{pointer-events:auto;min-height:30px;margin-top:6px;padding:5px 10px;font-size:13px}
+#task #goClub:not([hidden]){display:inline-block;margin-right:7px}
+body.pubBusy #game,[id^=pub][hidden]{display:none!important}
+#pubList,#pubSeat,#pubLog{position:fixed;z-index:125;pointer-events:auto;background:linear-gradient(148deg,#162d29f7,#101e1efa);color:#fff1ca;border:1px solid #be9d685c;box-shadow:0 13px 42px #0c0f0d77;border-radius:14px;display:flex;gap:10px;flex-direction:column;touch-action:pan-y;line-height:1.45}
+#pubList,#pubLog{top:50%;transform:translateY(-50%);right:3vw;width:min(428px,94vw);padding:20px 22px;max-height:94dvh}
+#pubLog{width:min(460px,94vw)}
+.tx-cap,.tx-foot,#pubSeat{display:flex;align-items:center;justify-content:space-between}
+.tx-cap{letter-spacing:.13em;color:#d3d6be;font-weight:600;font-size:13px}
+.tx-cap span{color:#fbca72;font-weight:700;letter-spacing:.02em}
+:is(#pubList,#pubLog) h2{font-size:23px;font-weight:700;line-height:1.24;margin:0 0 3px;letter-spacing:.02em}
+#pubTaps,#pubSteps{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr));min-height:0;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:thin}
+#pubTaps button,.tx-foot button,#pubSeat button{font-size:14px;line-height:1.4;color:#f8e8bf;background:#fcffdb09;border:1px solid #fcffdb26;border-radius:7px;touch-action:pan-y;white-space:nowrap}
+#pubTaps button{display:flex;align-items:center;text-align:left;gap:9px;min-height:55px;padding:8px 10px 8px 9px}
+#pubTaps button[aria-pressed=true],#pubTaps button:hover,.tx-foot button:hover,#pubSeat button:hover{background:#e6b7671a;border-color:#ffca6e;color:white}
+#pubTaps b{margin-left:auto;color:#ffd184;font-size:13px}
+#pubTaps i{display:block;flex:0 0 15px;height:23px;clip-path:polygon(0 0,100% 0,87% 100%,13% 100%);background:linear-gradient(90deg,#fff1,#fff5 22%,#fff0 33%,#0003),linear-gradient(#f6e6c2 19%,var(--beer) 20%,var(--beer) 94%,#eddab3 98%)}
+#pubTaps small,#pubWhere{display:block;color:#bfcebe;font-weight:450;font-size:11px;line-height:1.52}
+#pubDetail,#pubMsg,#pubBrief{font-size:13px;color:#d1d8ba;margin:0}
+#pubDetail{min-height:2.9em}
+#pubSteps{grid-template-columns:1fr;gap:0}
+#pubSteps>div{display:grid;grid-template-columns:27px 1fr 1.15fr 32px;align-items:center;gap:4px;padding:9px 6px;border-bottom:1px solid #ffffff16;font-size:13px;color:#c8d1c6}
+#pubSteps .on{background:#f9c65e18;color:#ffcf7b;border-radius:6px}
+#pubSteps .done{color:#90c7ad}
+#pubSteps i{font:600 12px/1 ui-monospace,monospace}
+#pubSteps b{text-align:right}
+.tx-foot{gap:6px}
+.tx-foot button{flex:auto;min-height:40px;padding:7px 10px}
+#pubBuy,#pubFocus,#pubSip{background:#ffcc7e;border-color:transparent;color:#302414}
+#pubBuy:disabled,#pubTaps button:disabled{cursor:default;opacity:.65}
+#pubSeat{flex-direction:row;gap:9px;left:50%;bottom:max(4vh,env(safe-area-inset-bottom));transform:translateX(-50%);padding:14px 16px;width:max-content;max-width:94vw}
+#pubSeat>div{padding:0 12px 0 0}
+#pubWhere{letter-spacing:.08em}
+#pubMood{margin-top:3px}
+@media (max-width:500px){
+ #pubList,#pubLog{transform:none;top:auto;bottom:max(2vh,env(safe-area-inset-bottom));padding:13px;max-height:73dvh;gap:8px}
+ #pubTaps button{padding:7px 6px;min-height:49px;gap:5px;font-size:13px}
+ #pubTaps small,#pubTaps b{font-size:10px}
+ #pubSteps>div{font-size:12px;grid-template-columns:23px 1fr 1.16fr 27px}
+ #pubSeat{width:92vw;flex-wrap:wrap;padding:12px}
+ #pubSeat>div{width:100%}
+ #pubSeat button{flex:auto}
+ #pubTaps i{flex-basis:11px}
+ :is(#pubList,#pubLog) h2{font-size:18px}
+ .tx-foot button{padding:5px 8px;font-size:13px}
+}
+@media(max-height:540px){
+ #pubList,#pubLog{width:min(420px,54vw);padding:10px 13px;right:1.5vw;gap:5px;max-height:96dvh}
+ #pubLog{width:min(440px,58vw)}
+ :is(#pubList,#pubLog) h2{font-size:17px;line-height:1.1;margin:0}
+ #pubTaps{gap:4px}
+ #pubTaps button{padding:3px 7px;min-height:39px;gap:6px;font-size:13px}
+ #pubTaps small{font-size:10px;line-height:1.22}
+ #pubTaps i{height:18px;flex-basis:12px}
+ #pubSteps>div{font-size:12px;padding:6px}
+ #pubDetail,#pubMsg,#pubBrief,.tx-cap{font-size:12px}
+ #pubDetail{min-height:1.5em}
+ .tx-foot button{font-size:13px;padding:5px 7px;min-height:33px}
+ #pubSeat{padding:9px 10px}
+ #game #pubOrders{min-height:26px;font-size:11px;padding:3px 6px;margin-top:4px}
+ #cover main>.row{gap:6px}
+ #cover main>.row button{min-height:33px;padding:6px 8px}
+}
+
+/* Three five-line tap columns follow the photographed boards; separate shelf for virtual tasters. */
+#pubList{width:min(502px,42vw);gap:9px;padding:18px 20px;right:2.5vw}
+#pubList h2{margin:0;font-size:23px}
+.tx-sub{display:flex;align-items:center;justify-content:space-between;color:#e8c488;font-size:13px;letter-spacing:.045em}
+#pubBoard,#pubSoda,#pubChalk button{padding:4px 8px;font-size:13px;min-height:29px;line-height:1.32;background:#ffffff06;border:1px solid #fff3c340;color:#ffe3a4}
+#pubSoda[aria-pressed=true],#pubSoda:hover,#pubBoard:hover{color:#f9e4b8;border-color:#ffc15b;background:#cf9b451a}
+#pubList #pubTaps{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,minmax(51px,1fr));grid-auto-flow:column;gap:5px}
+#pubTaps button{position:relative;min-height:51px;padding:6px 5px 6px 8px;gap:4px;font-size:13px;border-radius:6px;min-width:0;line-height:1.26}
+#pubTaps button span{flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere}
+#pubTaps span small{font-weight:400;font-size:10px;color:#aac4b4;line-height:1.35}
+#pubTaps em{font:11px ui-monospace,monospace;color:#dcc79a}
+#pubTaps b{font-size:12px}
+#pubRates{white-space:pre-line;color:#f2e0b8;font-size:13px;line-height:1.55}
+#pubDetail{min-height:1.36em;color:#abcaba;font-size:13px}
+#pubChalk{position:fixed;inset:0;z-index:128;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:2vw;background:#081513f0;pointer-events:auto}
+#pubChalk header{justify-content:space-between;color:#ffe2a9}
+#pubChalk small{font-size:14px;color:#dfd8c1}
+#txFrame{display:block;overflow:auto;touch-action:pan-x pan-y}
+#txFrame canvas{display:block;width:100%;min-width:min(1200px,95vw);height:auto;touch-action:pan-x pan-y}
+@media(max-width:1130px) and (min-height:541px) and (orientation:landscape){
+ #pubList{padding:12px;gap:6px;width:min(473px,47vw)}
+ #pubTaps button{font-size:12px;padding:5px 4px;gap:3px}
+ #pubTaps em,#pubTaps b{font-size:10px}
+}
+@media(max-height:540px){
+ #pubList{width:min(412px,48vw);padding:8px 10px;right:1.50vw;gap:4px}
+ #pubList h2{display:none}
+ #pubList .tx-cap{font-size:12px;letter-spacing:.08em}
+ #pubList #pubTaps{gap:3px;grid-template-rows:repeat(5,minmax(33px,1fr))}
+ #pubTaps button{padding:2px 4px;min-height:33px;gap:3px;font-size:11px;line-height:1.18}
+ #pubTaps button small{font-size:9px;line-height:1.2}
+ #pubTaps em,#pubTaps b{font-size:10px}
+ #pubSoda,#pubBoard{font-size:11px;min-height:23px;padding:2px 6px}
+ #pubRates,#pubDetail,.tx-sub{font-size:11px;line-height:1.36}
+ #pubList .tx-foot button{padding:4px 6px;font-size:12px;min-height:30px}
+ #pubChalk small{font-size:12px}
+}
+@media(orientation:portrait){
+ #pubList{width:96vw;max-height:64dvh;padding:10px;right:2vw;bottom:max(1vh,env(safe-area-inset-bottom));top:auto;transform:none;gap:6px}
+ #pubList h2{display:none}
+ #pubTaps button{font-size:11px;min-height:43px;line-height:1.25;gap:3px;padding:4px}
+ #pubList #pubTaps{grid-template-rows:repeat(5,minmax(43px,1fr));gap:3px}
+ #pubTaps button small{font-size:9px}
+ #pubTaps em,#pubTaps b{font-size:10px}
+ #pubRates,#pubDetail,.tx-sub,#pubSoda,#pubBoard{font-size:12px}
+ #txFrame canvas{min-width:1010px}
+ #pubChalk header{font-size:12px}
+}
+
+/* 12.13 • compact names in the grid; full transcription and brewery appear below. */
+#pubList h2 time{font:500 14px ui-monospace,monospace;letter-spacing:.04em;color:#c7dcd3}
+#pubTaps button.tx-recent small{color:#94d9ff}
+#pubTaps button.tx-recent em{color:#acdfff}
+#pubRates{min-height:3.1em;font-variant-numeric:tabular-nums}
+#pubChalk header{display:flex;align-items:center;gap:12px}
+#pubChalk header button{flex-shrink:0}
+#pubList #pubTaps button{line-height:1.16}
+@media(max-width:1100px) and (orientation:landscape){#pubList #pubTaps button{padding-inline:4px;gap:3px}}
+@media(max-width:425px) and (orientation:portrait){
+ #pubList #pubTaps{grid-template-rows:repeat(5,minmax(48px,1fr))}
+ #pubList #pubTaps button{padding:3px;font-size:11px;gap:3px}
+ #pubList .tx-cap{font-size:12px;letter-spacing:.035em}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #pubList{width:min(480px,53vw);--tx-row:clamp(33px,calc(18dvh - 35px),40px)}
+ #pubList #pubTaps{grid-template-rows:repeat(5,minmax(var(--tx-row),1fr))}
+ #pubList #pubTaps button{min-height:var(--tx-row);font-size:11px;gap:2px}
+ #pubRates{min-height:2.72em}
+ #pubList .tx-foot button{min-height:31px}
+}

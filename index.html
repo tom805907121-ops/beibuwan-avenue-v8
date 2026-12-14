@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>北部湾大道 · V8 街区与海岸体验版</title>
+<link rel="stylesheet" href="./seven.css"><link rel="icon" href="data:,"><link rel="stylesheet" href="./game.css"><link rel="stylesheet" href="./bar.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/"}}</script></head>
+<body>
+<canvas id="game-canvas"></canvas>
+<section id="cover">
+<header><svg width="54" height="32" viewBox="0 0 54 32" fill="none" stroke="currentColor" stroke-width="4"><path d="M3 14a13 13 0 0126 0M1 19h26l8-8h17M1 27h30l8-8h13"/></svg> 西湾街坊 <i></i> XIWAN STORIES</header>
+<main>
+<div class="kicker"><strong>V8 体验版</strong> 街区与海岸</div>
+<h1>北部湾大道</h1>
+<div class="route">阳光海岸 <b></b> 西湾沙滩 <b></b> 伏波文化园 <b></b> 西湾广场</div>
+<p>去陈姨店里接外卖单，去探寻听音乐、坐窗边。海边可躺椅休息、下海潜游。</p>
+<div class="row"><button id="play" class="sun" disabled>走进西湾　↗</button><button id="pubStart" disabled>探寻精酿酒馆</button><button id="orderStart" disabled>接外卖单</button><button id="sevenStart" disabled>去七天便利店</button><button id="strand" disabled>从沙滩出发</button><button id="resume" hidden>继续漫游</button><button id="vista" disabled>航拍巡游</button></div>
+<div class="tryTip">体验版单独存档 · 沙滩试玩不保存进度</div><small id="load">正在搭建西湾街区…</small>
+</main>
+<footer>阿桂与 Alice 暂用 V7.1 造型 · 非正式版</footer>
+</section>
+<div id="game" hidden>
+<section id="task" class="glass"><div class="cap" id="area"></div><div id="mission"></div><div id="target"></div><button hidden id="goClub">云飞球馆 H</button></section>
+<section id="money"><div><b id="wallet">阿桂　¥0</b><span id="rep">街坊声望 0</span></div>
+<nav><button id="mapBtn">地图</button><button id="cam" title="C · 切换视角" aria-label="切换视角">视角</button><button id="day">日落</button><button id="extra">•••</button></nav>
+<div id="settings" class="glass" hidden><small id="previewMode" hidden>沙滩试玩 · 不存档</small><button id="clean">净屏</button><button id="mute">总声</button><label><button id="music">电台</button><input type="range" min="0" max="100" step="5" value="90" id="musicGain" aria-label="电台音量"></label><label><button id="voice">对白</button><input type="range" min="0" max="100" step="5" value="100" id="voiceGain" aria-label="对白音量"></label><label><button id="sfx">音效</button><input type="range" min="0" max="100" step="5" value="85" id="sfxGain" aria-label="音效音量"></label><button id="flight">巡游</button><button id="reset">回街口</button></div></section>
+<div id="compass"><canvas id="radar" width="380" height="380"></canvas><div id="bearing">N</div></div>
+<div id="speed"></div><div id="depthGauge" hidden><b id="depthNum">0.0 m</b><i><span id="depthFill"></span></i><small id="depthMode">水面</small></div>
+<div id="bottom"><div id="speech"></div><div class="row" id="actions"><button id="lieDown" class="sun" hidden>躺下喝咖啡 G</button><button id="crossT" class="sun" hidden>提醒靠边 T</button><button id="interact" class="sun">互动 E</button><button id="ride">上车 F</button><button id="swap" hidden>换乘 G · 声望 −2</button><button id="dive" class="sun" hidden>潜入 E</button><button id="exit">出门 X</button></div></div>
+<div id="hints">WASD 移动　拖动环顾　Shift 加速　J 挥拳　空格 跳跃 / 翻越 / 刹车　C 视角　M 静音　Tab 地图</div>
+<div id="touch"><div id="stick"><span></span></div><div id="drive"><button id="shiftkey" data-hold="shift">快走</button><button id="deeper" data-hold="z" aria-label="按住下潜 Z">↓ 下潜</button><button id="up" data-hold=" " aria-label="按住上浮 空格">↑ 上浮</button><button id="jump" aria-label="跳跃或翻越低栏 空格">跳跃</button><button id="jab" aria-label="挥拳 J">挥拳</button><button id="brake" data-hold=" ">刹车</button></div></div>
+<div id="banner"><strong></strong><span></span></div>
+<button id="restore" hidden>恢复界面</button>
+</div>
+<div id="coffeeDeck" hidden>
+ <div id="strandName"><svg width="25" height="23" viewBox="0 0 30 26" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M2 19h26M4 15a11 11 0 0 1 22 0m-19 8h15"/></svg> 西湾沙滩 <span>· 拖动看海</span></div>
+ <div class="row"><button id="sip">喝一口 E</button><button id="standUp">起身 G</button></div>
+</div>
+<div id="beachBlink" aria-hidden="true" hidden></div>
+<section id="atlas" hidden><article class="glass"><div class="row"><h2>西湾地图</h2><button id="closeMap">返回 ×</button></div><p>选择地点，在雷达上标记方向。距离为直线距离。</p><div id="dest"></div><div id="guide"></div></article></section>
+<a id="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors · ODbL</a>
+<script type="module">
+try{await import('./js/main.js')}catch(e){console.error(e);document.querySelector('#load').textContent='加载失败，请启用 WebGL 2 并刷新。'}
+</script></body></html>
